@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Kobra S1 Control Center – lokale Druckerverwaltung für Anycubic Kobra S1 Combo">
+<title>Kobra S1 Control Center</title>
+<meta name="theme-color" content="#ff7a2f">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/camera.css">
+<link rel="stylesheet" href="/assets/filament.css">
+<link rel="stylesheet" href="/assets/library.css">
+<link rel="stylesheet" href="/assets/history.css">
+<link rel="stylesheet" href="/assets/comfort.css">
+<link rel="stylesheet" href="/assets/templates.css">
+<link rel="stylesheet" href="/assets/diag.css">
+</head>
+<body>
+<div id="login-gate" class="login-gate" hidden>
+  <form id="login-form" class="login-card" autocomplete="on" novalidate>
+    <div class="login-brand">
+      <div class="brand-mark" aria-hidden="true">K</div>
+      <div class="brand-name"><b>Kobra S1</b><small>Control Center</small></div>
+    </div>
+    <h1>Anmelden</h1>
+    <p class="login-text" id="login-text">Der Zugriffsschutz ist aktiv. Bitte Passwort oder Zugangstoken eingeben.</p>
+    <label class="field" for="login-secret"><span>Passwort oder Zugangstoken</span>
+      <input type="password" id="login-secret" name="password" autocomplete="current-password" spellcheck="false" autocapitalize="off" required>
+    </label>
+    <p class="form-error" id="login-error" role="alert" hidden></p>
+    <button class="btn primary login-submit" type="submit" id="login-submit">Anmelden</button>
+    <p class="hint" id="login-hint">Die Anmeldung bleibt auf diesem Gerät gespeichert, bis du dich abmeldest oder die Sitzung abläuft.</p>
+  </form>
+</div>
+<div id="demo-ribbon" class="ribbon" role="status" hidden>Demo-Modus · simulierte Daten · kein Gerät verbunden</div>
+<div class="shell">
+  <aside class="rail" aria-label="Seitenleiste">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">K</div>
+      <div class="brand-name"><b>Kobra S1</b><small>Control Center</small></div>
+    </div>
+    <nav id="nav" class="nav" aria-label="Hauptnavigation"></nav>
+    <div class="rail-foot">
+      <div class="mini"><span class="dot" id="foot-dot"></span><span id="foot-source">Quelle: —</span></div>
+      <div class="mini"><span class="dot" id="foot-tdot"></span><span id="foot-token">Token: —</span></div>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="printer-id">
+        <span class="dot" id="hdr-dot" aria-hidden="true"></span>
+        <b>Kobra S1 Combo</b>
+        <span id="hdr-sub">· Control Center</span>
+      </div>
+      <div class="chips">
+        <span class="status-pill muted" id="hdr-status">Verbinde …</span>
+        <span class="chip" id="hdr-cloud">Cloud –</span>
+        <span class="chip" id="hdr-mqtt">MQTT –</span>
+        <span class="chip" id="hdr-offline" hidden>Offline – letzter Stand</span>
+        <button type="button" class="bell-btn" id="hdr-bell" title="Meldungen" aria-label="Meldungen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="bell-count" id="hdr-bell-count" hidden>0</span>
+        </button>
+        <span class="clock" id="hdr-clock"></span>
+      </div>
+    </header>
+    <main class="content" id="view-root" tabindex="-1" aria-live="off"></main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/assets/views/manifest.js"></script>
+<script src="/assets/api.js"></script>
+<script src="/assets/views/placeholder.js"></script>
+<script src="/assets/views/dashboard.js"></script>
+<script src="/assets/views/control.js"></script>
+<script src="/assets/views/camera.js"></script>
+<script src="/assets/views/filament.js"></script>
+<script src="/assets/views/ace.js"></script>
+<script src="/assets/views/files.js"></script>
+<script src="/assets/views/queue.js"></script>
+<script src="/assets/views/history.js"></script>
+<script src="/assets/views/stats.js"></script>
+<script src="/assets/views/maintenance.js"></script>
+<script src="/assets/views/templates.js"></script>
+<script src="/assets/views/profiles.js"></script>
+<script src="/assets/views/notifications.js"></script>
+<script src="/assets/views/settings.js"></script>
+<script src="/assets/views/diagnostics.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

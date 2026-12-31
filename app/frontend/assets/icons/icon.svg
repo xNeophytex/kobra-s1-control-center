@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Kobra S1 Control Center">
+  <rect width="512" height="512" rx="96" fill="#12100e"/>
+  <rect x="87" y="87" width="338" height="338" rx="72" fill="#ff7a2f"/>
+  <rect x="166" y="141" width="39" height="230" fill="#1a1008"/>
+  <path d="M202 258 L325 144" stroke="#1a1008" stroke-width="43" stroke-linecap="butt" fill="none"/>
+  <path d="M202 253 L340 366" stroke="#1a1008" stroke-width="43" stroke-linecap="butt" fill="none"/>
+</svg>

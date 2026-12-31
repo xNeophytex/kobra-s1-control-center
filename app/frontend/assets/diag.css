@@ -1,0 +1,246 @@
+/* KOBRA S1 Control Center – Diagnose, Logs, Backup & Export (Welle 5)
+ * Nutzt die Design-Tokens aus styles.css.
+ */
+
+.diag-section { margin-top: 14px; }
+
+/* ---------- Tabellen ---------- */
+.diag-table-wrap { overflow-x: auto; max-width: 100%; }
+.diag-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.diag-table th {
+  text-align: left;
+  color: var(--dim);
+  font: 600 10px/1.4 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 0 10px 6px 0;
+  white-space: nowrap;
+}
+.diag-table th.diag-num { text-align: right; }
+.diag-table td {
+  padding: 9px 10px 9px 0;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+  color: var(--muted);
+}
+.diag-table td:last-child, .diag-table th:last-child { padding-right: 0; }
+.diag-table td.diag-num {
+  text-align: right;
+  white-space: nowrap;
+  font: 500 12px/1.5 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+/* ---------- Log-Ansicht ---------- */
+.diag-log-toolbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.diag-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.diag-field-inline { flex: 0 1 230px; }
+.diag-select,
+.diag-field input[type="number"] {
+  background: #15120f;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-s);
+  color: var(--ink);
+  font: 500 13px/1.4 var(--mono);
+  padding: 8px 10px;
+  min-height: 36px;
+}
+.diag-select { width: 100%; }
+.diag-field input[type="number"] { width: 118px; }
+.diag-select:focus,
+.diag-field input:focus {
+  border-color: var(--accent-line);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 122, 47, .18);
+}
+.diag-log-note { flex: 1 1 260px; min-width: 190px; }
+
+.diag-log-time {
+  color: var(--dim);
+  font: 500 11px/1.6 var(--mono);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.diag-log-logger {
+  color: var(--muted);
+  font: 500 11px/1.6 var(--mono);
+  word-break: break-word;
+  max-width: 220px;
+}
+.diag-log-msg {
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  min-width: 220px;
+}
+.diag-log-table td { padding-top: 8px; padding-bottom: 8px; }
+
+/* ---------- Letzte Fehler ---------- */
+.diag-errors { display: flex; flex-direction: column; }
+.diag-error-row {
+  display: grid;
+  grid-template-columns: 128px auto 170px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.diag-error-row:first-child { border-top: 0; padding-top: 2px; }
+.diag-error-logger {
+  color: var(--muted);
+  font: 500 11px/1.6 var(--mono);
+  word-break: break-word;
+}
+.diag-error-msg {
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.diag-error-text {
+  color: var(--bad);
+  font-size: 12.5px;
+  margin: 10px 0 0;
+}
+
+/* ---------- Backup & Export ---------- */
+.diag-bk-note { margin: 0 0 10px; }
+.diag-bk-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  margin-bottom: 12px;
+}
+.diag-bk-overview .kv { border-top: 0; padding: 5px 0; }
+.diag-bk-overview .kv b { text-align: left; }
+
+.diag-bk-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 2px 0 12px;
+}
+.diag-bk-toolbar .hint { flex: 1 1 220px; }
+
+.diag-backup-table td.diag-bk-name {
+  color: var(--ink);
+  font: 500 12px/1.5 var(--mono);
+  word-break: break-all;
+}
+.diag-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.diag-sub {
+  font: 600 10px/1.2 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin: 18px 0 10px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+
+.diag-bk-settings {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px 12px;
+  flex-wrap: wrap;
+}
+.diag-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  color: var(--ink);
+  font-size: 13px;
+  cursor: pointer;
+}
+.diag-check input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.diag-export-hint { margin: 8px 0 0; }
+
+/* ---------- Dialoge ---------- */
+.dg-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+.dg-modal-back { position: absolute; inset: 0; background: rgba(8, 7, 6, .74); }
+.dg-modal-box {
+  position: relative;
+  width: min(500px, 100%);
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  background: var(--panel-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r);
+  padding: 20px 20px 16px;
+  box-shadow: 0 28px 70px -24px rgba(0, 0, 0, .85);
+}
+.dg-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.dg-modal-head h3 {
+  margin: 0;
+  font: 700 21px/1.15 var(--display);
+  letter-spacing: .005em;
+  word-break: break-word;
+}
+.dg-modal-body { font-size: 13px; color: var(--muted); line-height: 1.55; }
+.dg-modal-body p { margin: 0 0 10px; }
+.dg-modal-body p:last-of-type { margin-bottom: 0; }
+.dg-modal-body b { color: var(--ink); }
+.dg-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.dg-form-error { color: var(--bad); font-size: 12.5px; margin: 10px 0 0; }
+
+/* ---------- Responsiv ---------- */
+@media (max-width: 700px) {
+  .diag-error-row { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 10px 0; }
+  .diag-bk-overview { grid-template-columns: minmax(0, 1fr); }
+  .diag-field-inline { flex: 1 1 100%; }
+  .diag-field { flex: 1 1 130px; }
+  .diag-field input[type="number"] { width: 100%; }
+  .diag-bk-settings .btn { flex: 1 1 100%; }
+  .diag-log-toolbar .btn { flex: 1 1 auto; }
+  .diag-log-note { flex: 1 1 100%; }
+  .diag-table td { padding: 8px 8px 8px 0; }
+  .diag-actions .btn { flex: 1 1 auto; }
+}

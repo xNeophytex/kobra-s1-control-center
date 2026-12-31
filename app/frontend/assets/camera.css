@@ -1,0 +1,145 @@
+/* KOBRA S1 Control Center – Kamera-Ansicht (Welle 3)
+ * Nur Ergänzungen zur Kamera; Basis-Design aus styles.css. Präfix: cam-
+ */
+
+.cam-root { min-width: 0; }
+
+/* ---------- Banner über der Karte ---------- */
+.cam-banners { display: flex; flex-direction: column; }
+.cam-banner { display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap; }
+.cam-banner .cam-inline-btn { margin-left: auto; }
+.cam-inline-btn { flex: none; }
+
+/* ---------- Live-Bild ---------- */
+.cam-video-card { display: flex; flex-direction: column; }
+.cam-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 220px;
+  max-height: 70vh;
+  background:
+    radial-gradient(600px 260px at 50% 0%, rgba(255, 122, 47, .06), transparent 70%),
+    #0c0b0a;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  overflow: hidden;
+}
+.cam-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+.cam-video.cam-video-live { opacity: 1; }
+
+.cam-placeholder {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 22px;
+  text-align: center;
+  background:
+    radial-gradient(420px 220px at 50% 35%, rgba(255, 122, 47, .07), transparent 72%),
+    rgba(12, 11, 10, .92);
+}
+.cam-ph-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--dim);
+  border: 1px solid var(--line-2);
+  background: rgba(239, 232, 220, .03);
+  margin-bottom: 2px;
+}
+.cam-ph-icon svg {
+  width: 24px;
+  height: 24px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cam-ph-title {
+  font: 700 19px/1.2 var(--display);
+  letter-spacing: .005em;
+  color: var(--ink);
+}
+.cam-ph-text {
+  max-width: 52ch;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Vollbild: Bühne füllt den Bildschirm, Video nutzt die ganze Fläche. */
+.cam-stage:fullscreen {
+  aspect-ratio: auto;
+  width: 100vw;
+  height: 100vh;
+  max-height: none;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: #000;
+}
+.cam-stage:fullscreen .cam-video { object-fit: contain; }
+.cam-stage:fullscreen .cam-placeholder { background: #000; }
+
+/* ---------- Meldungen und Steuerung ---------- */
+.cam-error { margin: 10px 0 0; }
+.cam-notice { margin: 10px 0 0; }
+.cam-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.cam-note { margin: 12px 0 0; }
+
+/* ---------- Statuskarte ---------- */
+.cam-status-actions { margin-top: 10px; display: flex; justify-content: flex-start; }
+.cam-st-error { margin: 9px 0 0; }
+
+/* ---------- Hinweisliste ---------- */
+.cam-help { flex: 1 1 auto; }
+.cam-hints {
+  margin: 0;
+  padding: 0 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.cam-hints li::marker { color: var(--accent); }
+
+/* ---------- Responsiv ---------- */
+@media (max-width: 1240px) {
+  .cam-video-card { grid-column: span 12; }
+  .cam-root .c4.stack { grid-column: span 12; }
+}
+@media (max-width: 700px) {
+  .cam-stage { min-height: 190px; border-radius: 8px; }
+  .cam-ph-title { font-size: 17px; }
+  .cam-ph-text { font-size: 12.5px; }
+  .cam-controls .btn { flex: 1 1 auto; }
+  .cam-banner .cam-inline-btn { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cam-video { transition: none; }
+}

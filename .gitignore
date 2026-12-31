@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets und lokale Einstellungen
+.env
+.env.local
+.cloud-attachments/
+.freebuff/
+
+# Laufzeitdaten (nie ins Repository)
+data/
+backups/
+uploads/
+logs/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite3
+
+# Laufzeit-Temporärdateien (Backups, Restore, PID)
+*.pid
+.tmp-backup-*
+.restore_tmp-*/
+
+# Referenzklone und interne Arbeitsdateien (nur lokal)
+reference/
+analyse/
+mockup/
+KOBRA-S1-CONTROL-CENTER-PLAN.txt
+
+# Editor und Betriebssystem
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Node (falls später nötig)
+node_modules/

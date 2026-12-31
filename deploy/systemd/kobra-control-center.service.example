@@ -1,0 +1,33 @@
+# OPTIONALES BEISPIEL – nicht erforderlich, nicht auf dem Pixel getestet.
+# Pfade, Benutzer und Datenverzeichnis an die eigene Installation anpassen.
+# Auf dem Pixel/HomeDroid wird dieser Weg nicht gebraucht (dort startet HomeDroid das Deployment).
+#
+# Installation (Beispiel, als Root):
+#   cp deploy/systemd/kobra-control-center.service.example /etc/systemd/system/kobra-control-center.service
+#   systemctl daemon-reload
+#   systemctl enable --now kobra-control-center
+#
+# Keine Zugangsdaten in dieser Datei hinterlegen: Token und Passwörter werden
+# über die Weboberfläche eingegeben und liegen in <Datenverzeichnis>/secrets.
+
+[Unit]
+Description=Kobra S1 Control Center
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=kobra
+Group=kobra
+WorkingDirectory=/opt/kobra-s1-control-center
+ExecStart=/bin/sh /opt/kobra-s1-control-center/scripts/run.sh
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+Environment=PYTHONUNBUFFERED=1
+# Datenverzeichnis getrennt vom Quellcode (empfohlen):
+Environment=KOBRA_DATA_DIR=/var/lib/kobra-s1-control-center
+
+[Install]
+WantedBy=multi-user.target

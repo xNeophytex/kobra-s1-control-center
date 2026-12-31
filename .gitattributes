@@ -1,0 +1,3 @@
+# Zeilenenden: Textdateien normalisieren, Shell-Skripte immer mit LF.
+* text=auto
+*.sh text eol=lf
