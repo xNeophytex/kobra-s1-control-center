@@ -29,7 +29,7 @@ Antworten an das Frontend sind JSON; Ausnahmen sind ausdrücklich als Download/C
 
 | Besitzer | Dateien |
 |---|---|
-| Lead | `kobra/db.py`, `kobra/config.py`, `kobra/filament.py`, `kobra/controller.py`, `kobra/schemas.py`, `kobra/main.py`, `kobra/api/ws.py`, `frontend/index.html`, `frontend/assets/app.js`, `frontend/assets/styles.css`, `frontend/assets/views/manifest.js`, `app/ARCHITEKTUR-WELLE5.md`, `KOBRA-S1-CONTROL-CENTER-PLAN.txt`, `NOTICE.md`, `tests/test_config_db.py` |
+| Lead | `kobra/db.py`, `kobra/config.py`, `kobra/filament.py`, `kobra/controller.py`, `kobra/schemas.py`, `kobra/main.py`, `kobra/api/ws.py`, `frontend/index.html`, `frontend/assets/app.js`, `frontend/assets/styles.css`, `frontend/assets/views/manifest.js`, `app/ARCHITEKTUR-WELLE5.md`, `NOTICE.md`, `tests/test_config_db.py` |
 | Agent 10 (Historie/Statistik Backend) | `kobra/history.py`, `kobra/stats.py`, `kobra/api/history.py`, `kobra/api/stats.py`, `tests/test_history.py`, `tests/test_stats.py`, `tests/test_api_history.py` |
 | Agent 11 (Benachrichtigungen Backend) | `kobra/notifications.py`, `kobra/api/notifications.py`, `tests/test_notifications.py`, `tests/test_api_notifications.py` |
 | Agent 12 (Wartung/Profile Backend) | `kobra/maintenance.py`, `kobra/profiles.py`, `kobra/api/maintenance.py`, `kobra/api/profiles.py`, `tests/test_maintenance.py`, `tests/test_profiles.py` |
@@ -683,7 +683,7 @@ Alle Ansichten bleiben nach F5 nutzbar und räumen Listener in `unmount()` auf. 
   Fehler still); Kiosk (`?kiosk=1` → `document.body.classList.add("kiosk")`).
 - Danach: `pytest tests -q`, `node --check`, Demo-Server starten, Ansichten im Browser prüfen (Historie/Statistik mit Demo-Druck, Wartung erledigt,
   Meldungen + Einstellungen, Vorlagen/Favoriten/Notiz/QR, Dateien-Umbenennen, Profile, Diagnose/Logs/Backup/Export/Restore, PWA-Dateien),
-  Plan aktualisieren, ein Audit (`freebuff-auditor`), Befunde selbst beheben.
+  ein Audit (`freebuff-auditor`), Befunde selbst beheben.
 
 ## 11. Bewusst NICHT gebaut (ehrlich dokumentieren)
 - Keine G-Code-Makros (keine sichere, belegte Schnittstelle; keine ungeprüften Befehle).

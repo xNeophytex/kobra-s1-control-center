@@ -33,7 +33,7 @@ TELEGRAM_FILENAME = "telegram_token.txt"
 SMTP_PASSWORD_FILENAME = "smtp_password.txt"
 
 # Fehlercodes, die in der Fehlercodetabelle der Anycubic-Bibliothek dem ACE
-# zugeordnet sind (reference/anycubic-cloud-api, const/error_codes.py).
+# zugeordnet sind (anycubic-cloud-api, const/error_codes.py).
 ACE_ERROR_CODES = frozenset(
     {
         10403,

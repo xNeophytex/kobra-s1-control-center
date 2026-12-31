@@ -4,7 +4,7 @@ Stand: 29.12.2026
 Dieses Dokument ist der verbindliche Vertrag zwischen Backend und
 Frontend für Welle 2. Spätere Wellen bauen darauf auf.
 
-Regeln (aus dem Plan):
+Regeln:
 - Kein GitHub-Upload. Keine Installation auf dem Pixel in Welle 2.
 - Keine Tokens in Logs, Antworten, HTML oder JavaScript.
 - Demo-Modus ist standardmäßig AUS, nur bewusst einschaltbar, überall klar
@@ -37,7 +37,7 @@ app/
   frontend/                 Agent 5 (Frontend-Basis)
     index.html              eine Seite, lädt klassische Skripte in fester Reihenfolge
     assets/
-      styles.css            Design-Tokens aus mockup/index.html
+      styles.css            Design-Tokens der Oberfläche
       app.js                Kern: Router, Navigation, WS-Client, Statusleiste
       api.js                fetch-Wrapper
       views/manifest.js     Liste der Ansichtsmodule (Integration: Lead)
@@ -202,8 +202,7 @@ Server sendet JSON-Objekte:
 
 ## Anycubic-Anbindung (Welle 2)
 
-`cloud.py` kapselt `anycubic-cloud-api` (Version 0.4.44, Klon unter
-`reference/anycubic-cloud-api`):
+`cloud.py` kapselt `anycubic-cloud-api` (Version 0.4.44):
 - Bibliothek erst bei Bedarf importieren (Demo-Modus und Tests brauchen
   sie nicht). Fehlt das Paket, gibt es eine klare Meldung im Log und
   `cloud.state = "error"`, die App startet trotzdem.
@@ -226,13 +225,13 @@ Server sendet JSON-Objekte:
 ## Frontend-Basis (Welle 2)
 
 - Eine statische Seite, kein Build-Schritt, keine externen Schriften/CDNs.
-  Design-Sprache aus `mockup/index.html` übernehmen (warmes Graphit,
-  Orange als Akzent, Bone-Text, Bahnschrift/Segoe/Cascadia-Stacks).
+  Design-Sprache: warmes Graphit,
+  Orange als Akzent, Bone-Text, Bahnschrift/Segoe/Cascadia-Stacks.
 - Aufbau: Demo-Ribbon oben, wenn `demo_mode` an ist („Demo-Modus –
   simulierte Daten“); Seitenleiste mit den 12 Menüpunkten in 4 Gruppen
   (Betrieb, Material & Dateien, Rückblick, System); Kopfzeile mit
   Druckername, Status-Chip, Cloud-/MQTT-Chips, Uhrzeit; Inhalt.
-- Responsiv wie im Mockup (Rail wird oben zur scrollbaren Leiste).
+- Responsiv (Rail wird oben zur scrollbaren Leiste).
 - Hash-Router. Routen: `/dashboard`, `/control`, `/camera`, `/ace`,
   `/filament`, `/files`, `/queue`, `/history`, `/stats`, `/maintenance`,
   `/settings`, `/diagnostics`.
@@ -260,7 +259,7 @@ Server sendet JSON-Objekte:
     Verbindungsstatus.
   - **Diagnose**: Werte aus `/api/diagnostics` als Karten/Liste.
   - **Platzhalter** für die übrigen 9 Menüpunkte: Titel, „Geplant in
-    Stufe X“, kurze Beschreibung, Verweis auf Funktionsmatrix.
+    Stufe X“, kurze Beschreibung.
 - Sprache Deutsch, Datum/Zeit 24 h, Zahlen deutsch formatiert.
 - Keine Steuerbefehle in Welle 2 (Pause/Abbruch usw. kommen in Welle 3).
 
@@ -279,8 +278,7 @@ Server sendet JSON-Objekte:
 ## Dateibesitz (keine Überschneidung)
 
 - Lead: `app/ARCHITEKTUR.md`, `.gitignore`, `.env.example`,
-  `app/frontend/assets/views/manifest.js` (nach Integration), Plan.
+  `app/frontend/assets/views/manifest.js` (nach Integration).
 - Agent 4: `app/backend/**` (außer nichts) und `.venv` zum Testen.
 - Agent 5: `app/frontend/**` (außer `manifest.js` endgültig; erstellt
   aber die Welle-2-Fassung, Lead erweitert später).
-- Nichts in `analyse/`, `mockup/`, `reference/` ändern.

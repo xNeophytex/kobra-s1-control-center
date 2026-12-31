@@ -55,7 +55,7 @@
       activeEl = el;
       var info = INFO[meta.id] || {
         text: "Diese Ansicht folgt in einer späteren Stufe.",
-        note: "Nichts davon ist in Welle 2 gebaut. Die geplanten Funktionen stehen in analyse/FUNKTIONSMATRIX.md."
+        note: "Die geplanten Funktionen sind noch nicht eingebaut."
       };
       var stageLabel = "Geplant – Stufe " + meta.stage;
       el.innerHTML =

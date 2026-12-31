@@ -3,7 +3,7 @@ auf den PrinterState-Vertrag aus app/ARCHITEKTUR-WELLE3.md.
 
 Reine Funktion, keine Zugangsdaten, keine Seiteneffekte. Unbekannte Werte
 bleiben ``None``, niemals 0. Feldnamen gegen die Bibliothek 0.4.44 geprüft
-(reference/anycubic-cloud-api/src/anycubic_cloud_api/data_models/).
+(anycubic_cloud_api/data_models/).
 """
 
 from __future__ import annotations

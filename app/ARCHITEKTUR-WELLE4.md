@@ -23,7 +23,7 @@ Lead hat bereits vorbereitet (nicht mehr ändern):
 
 | Besitzer | Dateien |
 |---|---|
-| Lead | `db.py`, `schemas.py`, `telemetry.py`, `controller.py`, `main.py`, `config.py`, `api/ws.py`, `frontend/index.html`, `frontend/assets/views/manifest.js`, `app/ARCHITEKTUR-WELLE4.md`, `KOBRA-S1-CONTROL-CENTER-PLAN.txt`, `NOTICE.md` |
+| Lead | `db.py`, `schemas.py`, `telemetry.py`, `controller.py`, `main.py`, `config.py`, `api/ws.py`, `frontend/index.html`, `frontend/assets/views/manifest.js`, `app/ARCHITEKTUR-WELLE4.md`, `NOTICE.md` |
 | Agent 8 (Filament Backend) | `kobra/filament_calc.py`, `kobra/filament.py`, `kobra/api/filament.py`, `tests/test_filament_calc.py`, `tests/test_filament.py`, `tests/test_api_filament.py` |
 | Agent 9 (Dateien/Queue Backend) | `kobra/gcode_analysis.py`, `kobra/file_service.py`, `kobra/queue.py`, `kobra/api/files.py`, `kobra/api/queue.py`, `kobra/cloud.py`, `kobra/demo.py`, `tests/test_gcode_analysis.py`, `tests/test_files.py`, `tests/test_queue.py`, `tests/test_cloud_files.py`, `tests/test_demo.py` |
 | F1 (Filament Frontend) | `frontend/assets/views/filament.js`, `frontend/assets/views/ace.js`, `frontend/assets/filament.css` |
@@ -65,7 +65,7 @@ Default aus), `queue_plate_max_bed_temp_c` (Default `"35"`; Lesen mit Fallback 3
 ## 3. Filament (Agent 8)
 
 ### 3.1 `kobra/filament_calc.py` (rein, ohne DB/Netz)
-Aus `reference/hass-anycubic/custom_components/anycubic_cloud/filament.py` übernommene Formeln
+Aus `hass-anycubic` (`custom_components/anycubic_cloud/filament.py`) übernommene Formeln
 (GPL-3.0, Attribution im Modul-Docstring und in `NOTICE.md` durch Lead):
 - `FILAMENT_DENSITY_G_CM3`: PLA 1.24, PLA+ 1.24, PLA-SE 1.24, PETG 1.27, ABS 1.04, ASA 1.07, PC 1.20,
   PA 1.14, PAHT-CF 1.30, PACF 1.30, HIPS 1.04, TPU 1.21; Default 1.24.
@@ -394,7 +394,7 @@ nichts gebucht, Neustart-Resume, `check_filament_for_slots` ok/Mangel/kein ACE/A
   - `_ALLOWED_COMMANDS`/`execute()` bleiben für Steuerbefehle unverändert; neue Methoden nutzen eigene
     Worker-Aufrufe. Timeouts: Lesen 20 s, Schreiben/Start 45 s. Keine Token in Fehlermeldungen/Logs
     (`_safe_error` nutzen). **Vor der Implementierung die echten Signaturen in
-    `reference/anycubic-cloud-api` und `reference/hass-anycubic/.../services.py` nachlesen.**
+    `anycubic-cloud-api` und in `hass-anycubic` (`services.py`) nachlesen.**
   - Cloud-Datei-Metadaten für den Warteschlangen-Start: `QueueService` liest `gcode_id`, `filename` aus dem
     Queue-Item; `slot_map` → `slot_index_list` in Reihenfolge der Requirement-Liste (paint_index-Sortierung
     aufsteigend; bei einer Anforderung mit `paint_index None` der eine Slot). Länge muss zur Materialliste
@@ -671,7 +671,7 @@ Keine Bedienelemente ohne Funktion. Buttons während laufender Anfrage deaktivie
   `views/files.js`, `views/queue.js` vor `app.js` laden.
 - `NOTICE.md`: Hinweis auf übernommene Formeln aus hass-anycubic (GPL-3.0) in `filament_calc.py`.
 - Danach: `pytest tests -q`, `node --check`, Demo-Server starten und Ansichten im Browser prüfen,
-  Plan aktualisieren, ein Audit (`freebuff-auditor`).
+  ein Audit (`freebuff-auditor`).
 
 ## 8. Bewusst NICHT gebaut (ehrlich dokumentieren)
 - Kein eigener Cloud-Slicer, kein Drucken lokaler Drucker-Dateien/USB-Dateien über die Cloud (ungetestet).

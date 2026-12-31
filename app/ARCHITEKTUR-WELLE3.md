@@ -20,7 +20,7 @@ Frontend und Kamera für Welle 3 (Stufe 1 – Kern).
 - Keine rohen G-Code-Befehle aus dem Browser. Jeder Steuerbefehl ist ein
   fester, geprüfter Befehl mit festen Grenzwerten; Prüfung im Backend.
 - Portabel: keine festen IPs, Pfade oder Zugangsdaten. Alles über `KOBRA_*`.
-- Sprache Deutsch, 24-h-Zeit, °C, dunkles Design aus `mockup/index.html`.
+- Sprache Deutsch, 24-h-Zeit, °C, dunkles Design.
 
 ## Schema-Erweiterungen `PrinterState` (alle neuen Felder optional, Default `null`)
 
@@ -74,8 +74,8 @@ Reine Funktion `build_live_state(printer, connection: Connection) -> PrinterStat
 (plus kleine Helfer). `printer` ist ein `AnycubicPrinter`-Objekt aus
 `anycubic-cloud-api` 0.4.44 (oder `None`). Alle Zugriffe über `getattr(..., default)`
 und in try/except je Abschnitt, damit ein fehlendes Feld nie die ganze
-Antwort abbricht. Quelle der Feldnamen: `reference/anycubic-cloud-api/.../printer.py`,
-`printer_properties.py`, `project.py`.
+Antwort abbricht. Quelle der Feldnamen: `anycubic-cloud-api` (`printer.py`,
+`printer_properties.py`, `project.py`).
 
 - `source="live"`, `connection` wie übergeben.
 - `printer is None`: `online=None`, `status="unknown"`, alles andere Default/null.
@@ -298,7 +298,7 @@ Auto-Feed, Trocknung 55-°C-Grenze ACE Pro vs. 70 °C ACE 2 Pro, Dauer 1–720,
 
 ## Kamera – Backend (Agent 8)
 
-Vorbild und Beleg: `reference/hass-anycubic/custom_components/anycubic_cloud/camera.py`,
+Vorbild und Beleg: `hass-anycubic` (`custom_components/anycubic_cloud/camera.py`),
 `agora/` (740+427+337+278+128+118+50+27 Zeilen) und `kvs/` (371+164+5).
 Der Referenzweg ist **Browser als WebRTC-Peer, Server nur Signalisierung**: Der Server
 holt pro Sitzung Zugangsdaten (`api.send_anycubic_camera_open_order(printer)`), tritt mit
