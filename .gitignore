@@ -31,9 +31,9 @@ logs/
 
 # Referenzklone und interne Arbeitsdateien (nur lokal)
 reference/
-analyse/
-mockup/
-KOBRA-S1-CONTROL-CENTER-PLAN.txt
+/analyse/
+/mockup/
+/KOBRA-S1-CONTROL-CENTER-PLAN.txt
 
 # Editor und Betriebssystem
 .vscode/
