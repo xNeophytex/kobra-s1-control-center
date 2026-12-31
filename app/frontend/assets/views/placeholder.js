@@ -62,13 +62,13 @@
         '<div class="page-head">' +
           '<div><h1>' + esc(meta.title) + '</h1>' +
           '<p>' + esc(info.text) + '</p></div>' +
-          '<div class="stamp">Kobra S1 Control Center<br>Welle 2 · Fundament</div>' +
+          '<div class="stamp">Kobra S1 Control Center</div>' +
         '</div>' +
         '<article class="card placeholder-card">' +
           '<span class="status-pill muted">' + esc(stageLabel) + '</span>' +
           '<h2>' + esc(meta.title) + ' ist noch nicht gebaut</h2>' +
           '<p>' + esc(info.note) + '</p>' +
-          '<p class="hint">Diese Ansicht ist in Welle 2 nur ein Platzhalter. Keine Bedienelemente ohne Funktion.</p>' +
+          '<p class="hint">Diese Ansicht ist noch nicht eingebaut und zeigt nur einen Platzhalter. Keine Bedienelemente ohne Funktion.</p>' +
           '<div class="btn-row">' +
             '<button class="btn primary" type="button" data-goto="dashboard">Zum Dashboard</button>' +
           '</div>' +

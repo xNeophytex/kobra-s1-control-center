@@ -3,7 +3,8 @@
 Nachtrag zu `app/ARCHITEKTUR.md` und den Wellen-Verträgen. Der optionale Zugriffsschutz ist
 **standardmäßig aus**; der Schutz gegen fremde Webseiten ist **immer aktiv**. Bestehende Skripte
 (`install.sh`, `run.sh`, `start.sh`, `stop.sh`, `backup.sh`, `restore.sh`, `update.sh`) arbeiten weiter
-lokal und unverändert. Nichts auf dem Pixel installieren, kein Push.
+lokal und unverändert. Nichts auf dem Pixel installieren. Das Projekt steht inzwischen als öffentliches
+Repository auf GitHub; beim Einbau des Zugriffsschutzes galt noch „kein Push“.
 
 ## 1. Dateien und Geheimnisse
 

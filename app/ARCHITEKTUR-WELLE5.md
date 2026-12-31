@@ -8,7 +8,8 @@ Welle 5 = Stufe 3 (Komfort) + Rest von Stufe 2 (Historie und Statistik) + Betrie
 Es gelten alle Regeln aus `app/ARCHITEKTUR.md`, `app/ARCHITEKTUR-WELLE3.md` und `app/ARCHITEKTUR-WELLE4.md` weiter:
 keine erfundenen Funktionen/Endpunkte, keine Dummy-Daten als echte Daten, unbekannte Werte `null` (nie 0),
 Demo-Modus standardmäßig AUS und überall klar gekennzeichnet, Tokens/Passwörter nie in Logs/Antworten/HTML/JS/Export/Backup,
-kein automatischer Start des nächsten Drucks ohne „Druckplatte gereinigt“, nichts auf dem Pixel installieren, kein GitHub-Push.
+kein automatischer Start des nächsten Drucks ohne „Druckplatte gereinigt“, nichts auf dem Pixel installieren.
+Veröffentlichung: Das Projekt steht inzwischen als öffentliches Repository auf GitHub; in Welle 5 galt noch „kein GitHub-Push“.
 Alle Zeiten ISO-8601 UTC (`datetime.now(timezone.utc).isoformat(timespec="seconds")`). Fehler: `HTTPException(status_code, detail="deutsch")`.
 Antworten an das Frontend sind JSON; Ausnahmen sind ausdrücklich als Download/CSV/QR/SVG/PNG/ZIP gekennzeichnet.
 

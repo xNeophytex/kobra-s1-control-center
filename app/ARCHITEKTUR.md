@@ -5,7 +5,10 @@ Dieses Dokument ist der verbindliche Vertrag zwischen Backend und
 Frontend für Welle 2. Spätere Wellen bauen darauf auf.
 
 Regeln:
-- Kein GitHub-Upload. Keine Installation auf dem Pixel in Welle 2.
+- Veröffentlichung: Das Projekt steht als öffentliches Repository auf GitHub
+  (https://github.com/xNeophytex/kobra-s1-control-center). In Welle 2 galt noch
+  „kein GitHub-Upload“. Keine Tokens, Passwörter oder lokalen Dateien im
+  Repository. Keine Installation auf dem Pixel in Welle 2.
 - Keine Tokens in Logs, Antworten, HTML oder JavaScript.
 - Demo-Modus ist standardmäßig AUS, nur bewusst einschaltbar, überall klar
   als „Demo“ bzw. „simuliert“ gekennzeichnet.

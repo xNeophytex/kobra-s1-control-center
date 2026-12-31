@@ -7,7 +7,9 @@ Frontend und Kamera für Welle 3 (Stufe 1 – Kern).
 
 ## Regeln (gelten unverändert)
 
-- Kein GitHub-Upload. Nichts auf dem Pixel installieren oder ändern.
+- Veröffentlichung: Das Projekt steht als öffentliches Repository auf GitHub.
+  In Welle 3 galt noch „kein GitHub-Upload“. Nichts auf dem Pixel installieren
+  oder ändern.
 - Keine Tokens in Logs, Antworten, HTML oder JavaScript. Kamera-Zugangsdaten
   (Agora/KVS) sind kurzlebig und erscheinen nie in Logs oder Antworten an
   andere Clients; sie bleiben im Server.
