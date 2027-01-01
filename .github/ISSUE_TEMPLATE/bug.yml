@@ -1,0 +1,63 @@
+name: Fehler melden
+description: Etwas funktioniert nicht wie erwartet.
+title: "[Fehler] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke für die Meldung. Bitte keine Tokens, Passwörter oder Auszüge aus `data/secrets/` eintragen.
+        Sicherheitslücken bitte privat melden (siehe [SECURITY.md](https://github.com/xNeophytex/kobra-s1-control-center/blob/main/SECURITY.md)).
+  - type: textarea
+    id: beschreibung
+    attributes:
+      label: Was ist passiert?
+      description: Beschreibe den Fehler und was du erwartet hast.
+    validations:
+      required: true
+  - type: textarea
+    id: schritte
+    attributes:
+      label: Schritte zum Nachstellen
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: betriebsart
+    attributes:
+      label: Betriebsart
+      options:
+        - Demo-Modus
+        - Linux (direkt)
+        - HomeDroid auf Android
+        - Windows (scripts/run.ps1)
+        - Docker
+        - systemd
+        - anderes
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version und Python
+      description: App-Version (z. B. 0.1.0) und Python-Version
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+      description: Nur bei Fehlern in der Oberfläche (z. B. Chrome 120, Firefox 121, Android-Browser)
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs oder Meldungen
+      description: Nur maskierte Auszüge. Tokens und Passwörter vorher entfernen.
+      render: text
+  - type: checkboxes
+    id: geprueft
+    attributes:
+      label: Vorab geprüft
+      options:
+        - label: Ich habe geprüft, ob der Fehler auch im Demo-Modus auftritt (falls möglich).

@@ -1,0 +1,47 @@
+name: Wunsch oder Idee
+description: Ein Vorschlag für eine neue Funktion oder Verbesserung.
+title: "[Wunsch] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke für die Idee. Was bewusst nicht gebaut ist (z. B. G-Code-Makros, Stromkostenmessung,
+        Benutzerkonten), steht mit Begründung in [app/BETRIEB.md](https://github.com/xNeophytex/kobra-s1-control-center/blob/main/app/BETRIEB.md#bewusst-nicht-gebaut).
+  - type: textarea
+    id: wunsch
+    attributes:
+      label: Was soll möglich sein?
+      description: Beschreibe die gewünschte Funktion oder Verbesserung.
+    validations:
+      required: true
+  - type: textarea
+    id: warum
+    attributes:
+      label: Warum ist das nützlich?
+      description: Welches Problem löst es in deinem Alltag?
+    validations:
+      required: true
+  - type: textarea
+    id: alternativen
+    attributes:
+      label: Alternativen oder Umgehungen
+      description: Gibt es einen anderen Weg oder hast du etwas schon ausprobiert?
+  - type: dropdown
+    id: betriebsart
+    attributes:
+      label: Betriebsart
+      options:
+        - Demo-Modus
+        - Linux (direkt)
+        - HomeDroid auf Android
+        - Windows (scripts/run.ps1)
+        - Docker
+        - systemd
+        - anderes
+  - type: checkboxes
+    id: mitmachen
+    attributes:
+      label: Mitarbeit
+      options:
+        - label: Ich kann bei Bedarf beim Testen helfen.
+        - label: Ich kann bei Bedarf einen Pull Request beitragen.

@@ -4,6 +4,20 @@ Ergänzung zur [README](../README.md). Dieses Dokument enthält die ausführlich
 Sicherheit, HTTPS, Backup, Exporten, Diagnose und der Anleitung für den Pixel 7a mit HomeDroid.
 Alle Angaben gelten unverändert.
 
+## Demo-Modus und Windows-Starthelfer
+
+- `sh scripts/demo.sh` startet die Oberfläche im Demo-Modus mit simulierten Daten und einem eigenen
+  Datenordner unter `${TMPDIR:-/tmp}/kobra-s1-demo` (Standard-Port `8080`, Bind `127.0.0.1`).
+  `KOBRA_DEMO_DATA_DIR` und `KOBRA_DEMO_PORT` überschreiben beides. Die Demo-Werte werden als
+  Umgebungsvariablen gesetzt und haben Vorrang vor `.env`; der normale Datenordner `data/` bleibt unberührt.
+  Voraussetzung ist eine vorhandene `.venv` (`sh scripts/install.sh`).
+- Der Demo-Datenordner ist nur für die Ansicht gedacht und kann jederzeit gelöscht werden; beim nächsten
+  Start entsteht eine neue Demo-Datenbank.
+- Unter Windows startet `powershell -ExecutionPolicy Bypass -File scripts\run.ps1` (oder `scripts\run.cmd`)
+  die App im Vordergrund. Fehlt `.venv`, wird es mit `py -3` bzw. `python` angelegt und
+  `app/backend/requirements.txt` installiert; fehlt `.env`, wird sie aus `.env.example` kopiert.
+  Die Hintergrundskripte `start.sh`/`stop.sh` und `update.sh` sind POSIX-sh-Skripte für Linux und HomeDroid.
+
 ## Bewusst nicht gebaut
 
 - **Keine G-Code-Makros** (keine sicher belegte Schnittstelle; es werden keine ungeprüften Befehle gesendet).
