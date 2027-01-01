@@ -15,7 +15,8 @@ Code, sondern in `.env` oder werden in der Weboberfläche eingegeben.
 
 ## Schnellstart
 
-Du brauchst Linux (oder HomeDroid), **Python 3.12 oder neuer** und Internetzugang zu PyPI.
+Du brauchst Linux (oder HomeDroid), **Python 3.12 oder neuer** (getestet mit 3.14 auf Windows;
+Linux/Alpine vorgesehen) und Internetzugang zu PyPI.
 Node.js ist nur für die Entwicklung nötig; die Weboberfläche hat keinen Build-Schritt.
 Docker, systemd und Root-Rechte sind nicht erforderlich.
 
@@ -83,13 +84,9 @@ Begründung in [app/BETRIEB.md](app/BETRIEB.md#bewusst-nicht-gebaut).
 
 ## Installation und Start
 
+Die Installation steht im [Schnellstart](#schnellstart). Für den Dauerbetrieb:
+
 ```sh
-# Projektordner holen (git clone siehe Schnellstart) oder auf den Server hochladen
-cd kobra-s1-control-center
-sh scripts/install.sh          # legt .venv an, installiert Abhängigkeiten, kopiert .env.example -> .env
-# .env anpassen (Host, Port, Datenverzeichnis)
-sh scripts/run.sh              # Vordergrundstart (zum Testen; Strg+C beendet)
-# oder:
 sh scripts/start.sh            # Hintergrundstart mit PID-Datei und Log unter <Daten>/logs/kobra.log
 sh scripts/stop.sh             # beendet den Hintergrunddienst
 ```
@@ -139,7 +136,8 @@ data/                 standardmäßiges Laufzeit-Datenverzeichnis (nicht im Repo
 ```
 
 Datenverzeichnis per `KOBRA_DATA_DIR` ändern (z. B. getrennt vom Quellcode). Updates überschreiben niemals
-Nutzerdaten. `.gitignore` schließt `.env`, `data/`, `backups/`, `uploads/`, `logs/`, `*.db*` und `.venv/` aus.
+Nutzerdaten. `.gitignore` schließt `.env`, `data/`, `backups/`, `uploads/`, `logs/`, `*.db`, `*.db-wal`, `*.db-shm`,
+`*.db-journal` und `.venv/` aus.
 
 ## Zugriffsschutz (optional, standardmäßig aus)
 
@@ -219,8 +217,9 @@ im Browser geprüft.
   [app/ARCHITEKTUR-ZUGRIFFSSCHUTZ.md](app/ARCHITEKTUR-ZUGRIFFSSCHUTZ.md) – Architektur und Verträge
 - [NOTICE.md](NOTICE.md) – Herkunft übernommener Teile und Bibliotheken
 - `deploy/systemd/kobra-control-center.service.example` und `deploy/docker/Dockerfile.example` – optionale
-  Beispiele (nicht erforderlich, nicht auf dem Pixel getestet); Pfade, Benutzer und Volumes vor Gebrauch anpassen,
-  keine Zugangsdaten in Beispieledateien eintragen
+  Beispiele (nicht erforderlich, nicht auf dem Pixel getestet); Details und Hinweise in
+  [app/BETRIEB.md](app/BETRIEB.md#optionale-beispiele)
+- Fehler und Wünsche: [GitHub-Issues](https://github.com/xNeophytex/kobra-s1-control-center/issues)
 
 ## Lizenz
 

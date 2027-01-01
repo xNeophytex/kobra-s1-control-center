@@ -27,12 +27,12 @@ Alle Angaben gelten unverändert.
 ### Zugriffsschutz einrichten und zurücksetzen
 
 - Der Schutz ist standardmäßig **aus**; bestehende Skripte (`install.sh`, `run.sh`, `start.sh`, `stop.sh`, `backup.sh`,
-  `restore.sh`, `update.sh`, `auth-reset.sh`) arbeiten weiter lokal und unverändert.
+  `restore.sh`, `update.sh`) arbeiten weiter lokal und unverändert.
 - Einrichten in der Weboberfläche unter *Einstellungen → Zugriffsschutz*: Passwort setzen oder Zugangstoken erzeugen.
   Änderungen, Ausschalten und „Alle Geräte abmelden“ brauchen das aktuelle Passwort/den aktuellen Token.
-- Sitzungscookie `kobra_session`: `HttpOnly`, `SameSite=Strict`, 30 Tage gültig, `Secure` unter HTTPS; Schlüssel unter
-  `data/secrets/session.key`; Login-Bremse mit 5 Fehlversuchen je 60 s (im Speicher); bei aktivem Schutz brauchen alle
-  `/api`-Routen außer `/api/health` und den öffentlichen Auth-Endpunkten `status`, `login`, `logout` eine Sitzung, ebenso `/ws`.
+- Sitzungsschlüssel unter `data/secrets/session.key`; bei aktivem Schutz brauchen alle `/api`-Routen außer
+  `/api/health` und den öffentlichen Auth-Endpunkten `status`, `login`, `logout` eine Sitzung, ebenso `/ws`.
+  Cookie und Login-Bremse: siehe *Sicherheit*.
 - **Passwort vergessen:** Dienst zuerst stoppen (`sh scripts/stop.sh`; bei HomeDroid das Deployment stoppen), dann
   `sh scripts/auth-reset.sh` ausführen. Danach ist der Schutz beim nächsten Start aus und kann neu eingerichtet werden.
   Das Skript prüft nur die PID-Datei von `scripts/start.sh`; bei anderem Startweg den Dienst selbst stoppen.
