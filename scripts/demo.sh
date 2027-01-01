@@ -19,13 +19,23 @@ fi
 DEMO_PORT="${KOBRA_DEMO_PORT:-8080}"
 case "$DEMO_PORT" in
     ''|*[!0-9]*)
-        echo "Fehler: KOBRA_DEMO_PORT muss eine Zahl sein (Standard: 8080)." >&2
+        echo "Fehler: KOBRA_DEMO_PORT muss eine Zahl zwischen 1 und 65535 sein (Standard: 8080)." >&2
         exit 1
         ;;
 esac
+if [ "$DEMO_PORT" -lt 1 ] || [ "$DEMO_PORT" -gt 65535 ]; then
+    echo "Fehler: KOBRA_DEMO_PORT muss zwischen 1 und 65535 liegen (Standard: 8080)." >&2
+    exit 1
+fi
 
 if [ -n "${KOBRA_DEMO_DATA_DIR:-}" ]; then
     DEMO_DATA_DIR="$KOBRA_DEMO_DATA_DIR"
+    case "$DEMO_DATA_DIR" in
+        "~") DEMO_DATA_DIR="$HOME" ;;
+        "~/"*) DEMO_DATA_DIR="$HOME/${DEMO_DATA_DIR#\~/}" ;;
+        /*|[A-Za-z]:*) ;;
+        *) DEMO_DATA_DIR="$ROOT/$DEMO_DATA_DIR" ;;
+    esac
 else
     DEMO_DATA_DIR="${TMPDIR:-/tmp}/kobra-s1-demo"
 fi

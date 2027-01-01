@@ -1,5 +1,6 @@
 # Startet KOBRA S1 CONTROL CENTER unter Windows im Vordergrund.
-# Legt bei Bedarf .venv und .env an (wie scripts/install.sh) und startet app/backend.
+# Legt bei Bedarf .venv und .env an (wie scripts/install.sh; bei Aenderungen dort abgleichen)
+# und startet app/backend.
 $ErrorActionPreference = "Stop"
 
 $Root = Split-Path -Parent $PSScriptRoot
